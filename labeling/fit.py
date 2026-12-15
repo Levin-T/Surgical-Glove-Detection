@@ -4,7 +4,7 @@ import torch
 class HandFitter:
     """Step 4: bends and moves a MANO hand until it matches the 2D keypoints in all cameras."""
 
-    def __init__(self, hand, cameras, smooth_weight=1.0, pose_weight=1.0, iterations=100):
+    def __init__(self, hand, cameras, smooth_weight=0.01, pose_weight=1.0, iterations=100):
         self.hand = hand
         self.cameras = cameras
         self.smooth_weight = smooth_weight

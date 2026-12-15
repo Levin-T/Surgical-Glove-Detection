@@ -19,7 +19,7 @@ class Camera:
     def project(self, points):
         """World points (N, 3) -> pixel coordinates (N, 2)."""
         uvw = (points @ self.R.T + self.t) @ self.K.T
-        return uvw[:, :2] / uvw[:, 2:3]
+        return uvw[:, :2] / uvw[:, 2:3].clamp(min=0.05)  # points behind or right at the camera: no division by ~0
 
 
 def load_cameras(path):
