@@ -1,1 +1,44 @@
-# Settings for WiLoR training (both arms)
+# Settings for the LoRA finetune of WiLoR on our labeled sessions (gloved + bare)
+
+data:
+  labels: data/labeled
+  # subjC is the test subject: never used for training or model selection
+  train_subjects: [subjA, subjB]
+  val_sessions: [2026-11-02_subjA_gloved_tap, 2026-11-02_subjB_bare_tap]
+  train_step: 1   # all frames: augmentation makes neighboring frames differ enough
+  val_step: 6
+  # crop around a label: box from the keypoints, padded like a detector box, then WiLoR's own rescale of 2.0
+  box_padding: 1.35  # measured: detector box side / keypoint box side, median 1.37
+  rescale: 2.0
+
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  targets: [qkv, proj]   # the Linear layers inside each ViT attention block
+
+# WiLoR's own weights, except 2D: with our accurate 2D labels the default 0.01 lets the 3D term dominate
+loss_weights:
+  KEYPOINTS_3D: 0.05
+  KEYPOINTS_2D: 0.05
+  GLOBAL_ORIENT: 0.001
+  HAND_POSE: 0.001
+  BETAS: 0.0005
+
+train:
+  epochs: 8
+  batch_size: 32
+  lr_lora: 5.0e-5     # 1e-4 made the val 2D error jump around in the smoke test
+  lr_head: 1.0e-5      # RefineNet and the MANO token heads inside the backbone, trained fully
+  weight_decay: 1.0e-4
+  warmup_steps: 200
+  grad_clip: 1.0
+  drop_path: 0.1       # WiLoR was trained with 0.55, too strong for a short finetune
+  patience: 3          # stop after this many epochs without a better val error
+  workers: 10
+  seed: 0
+
+eval:
+  test_subjects: [subjC]
+  step: 3
+  min_confidence: 0.1  # detector threshold, the same for baseline and finetune
