@@ -1,0 +1,74 @@
+{
+  "torch_fp16_vs_torch_fp32": {
+    "mean_px": 0.44549427444443984,
+    "median_px": 0.3774484395980835,
+    "p95_px": 0.9124632120132442,
+    "max_px": 2.4349210262298584,
+    "hands": 255,
+    "frames_skipped": 0
+  },
+  "trt_backbone_vs_torch_fp32": {
+    "mean_px": 0.4634525418573735,
+    "median_px": 0.3877207338809967,
+    "p95_px": 0.9468706548213953,
+    "max_px": 2.198776960372925,
+    "hands": 255,
+    "frames_skipped": 0
+  },
+  "trt_full_vs_torch_fp32": {
+    "mean_px": 0.46343737177404704,
+    "median_px": 0.38673704862594604,
+    "p95_px": 0.945157831907272,
+    "max_px": 2.5793182849884033,
+    "hands": 255,
+    "frames_skipped": 0
+  },
+  "trt_full_yolo_vs_torch_fp32": {
+    "mean_px": 0.4470750148389854,
+    "median_px": 0.38078102469444275,
+    "p95_px": 0.9896271646022793,
+    "max_px": 2.121002435684204,
+    "hands": 255,
+    "frames_skipped": 0
+  },
+  "trt_lean_vs_torch_fp32": {
+    "mean_px": 0.4470750148389854,
+    "median_px": 0.38078102469444275,
+    "p95_px": 0.9896271646022793,
+    "max_px": 2.121002435684204,
+    "hands": 255,
+    "frames_skipped": 0
+  },
+  "trt_backbone_vs_torch_fp16": {
+    "mean_px": 0.20111756158225677,
+    "median_px": 0.15987592935562134,
+    "p95_px": 0.5213763475418087,
+    "max_px": 1.2093238830566406,
+    "hands": 255,
+    "frames_skipped": 0
+  },
+  "trt_full_vs_torch_fp16": {
+    "mean_px": 0.235130296399196,
+    "median_px": 0.1869460493326187,
+    "p95_px": 0.5773473978042603,
+    "max_px": 0.8680591583251953,
+    "hands": 255,
+    "frames_skipped": 0
+  },
+  "trt_full_yolo_vs_torch_fp16": {
+    "mean_px": 0.3406597964611708,
+    "median_px": 0.26953768730163574,
+    "p95_px": 0.761471444368362,
+    "max_px": 2.1096770763397217,
+    "hands": 255,
+    "frames_skipped": 0
+  },
+  "trt_lean_vs_torch_fp16": {
+    "mean_px": 0.3406597964611708,
+    "median_px": 0.26953768730163574,
+    "p95_px": 0.761471444368362,
+    "max_px": 2.1096770763397217,
+    "hands": 255,
+    "frames_skipped": 0
+  }
+}
