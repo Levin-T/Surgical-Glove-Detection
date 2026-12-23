@@ -1,0 +1,57 @@
+{
+  "engine": "full_fp8.engine",
+  "frame_sets": 450,
+  "per_camera": {
+    "latency_median_ms": 35.652137943543494,
+    "latency_p95_ms": 37.247286015190184,
+    "latency_max_ms": 41.003834921866655,
+    "fps_median_latency": 28.048808786265152,
+    "fps_throughput": 28.001460196972104,
+    "stages_median_ms": {},
+    "crops_mean": null,
+    "vs_labels": {
+      "found": "2134/2155",
+      "mean_px": 9.215188980102539,
+      "median_px": 5.023358345031738,
+      "over_100px": 46
+    }
+  },
+  "all_views": {
+    "latency_median_ms": 32.58485544938594,
+    "latency_p95_ms": 35.149965272285044,
+    "latency_max_ms": 38.02218986675143,
+    "fps_median_latency": 30.689103456460014,
+    "fps_throughput": 31.462841807502095,
+    "stages_median_ms": {
+      "detect": 5.857437034137547,
+      "select": 4.281391040422022,
+      "wilor": 22.305243415758014
+    },
+    "crops_mean": 5.593333333333334,
+    "vs_labels": {
+      "found": "2135/2155",
+      "mean_px": 5.400771141052246,
+      "median_px": 4.9578704833984375,
+      "over_100px": 2
+    }
+  },
+  "best2_views": {
+    "latency_median_ms": 25.579537032172084,
+    "latency_p95_ms": 28.1593817519024,
+    "latency_max_ms": 32.35899400897324,
+    "fps_median_latency": 39.093748989368834,
+    "fps_throughput": 38.975578414085966,
+    "stages_median_ms": {
+      "detect": 6.21032202616334,
+      "select": 4.304415546357632,
+      "wilor": 14.770614448934793
+    },
+    "crops_mean": 3.971111111111111,
+    "vs_labels": {
+      "found": "1540/2155",
+      "mean_px": 5.854922294616699,
+      "median_px": 5.430968284606934,
+      "over_100px": 1
+    }
+  }
+}

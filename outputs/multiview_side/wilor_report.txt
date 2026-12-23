@@ -1,0 +1,40 @@
+group             method      labels   found  2D mean  2D med  >100px  MPJPE
+bare              baseline      2724   99.9%     4.78    4.57       0    9.3
+bare              multiview     2724  100.0%     4.78    4.57       0    9.3
+bare open         baseline       871   99.7%     5.44    4.99       0   12.7
+bare open         multiview      871   99.9%     5.43    4.99       0   12.7
+bare pinch        baseline       124  100.0%     5.09    4.89       0    9.6
+bare pinch        multiview      124  100.0%     5.09    4.89       0    9.6
+bare tap          baseline       848  100.0%     4.65    4.41       0    8.0
+bare tap          multiview      848  100.0%     4.65    4.41       0    8.0
+bare turn         baseline       881  100.0%     4.21    4.15       0    7.2
+bare turn         multiview      881  100.0%     4.21    4.15       0    7.2
+gloved            baseline      4483   98.6%     7.58    4.80      60   11.4
+gloved            multiview     4483   98.9%     5.11    4.74       3   10.6
+gloved open       baseline       750   97.7%    13.60    5.23      45   14.7
+gloved open       multiview      750   99.6%     5.68    4.96       2   12.2
+gloved operation  baseline      1200   97.8%     9.64    5.27      11   13.3
+gloved operation  multiview     1200   97.0%     5.78    5.24       1   12.3
+gloved pinch      baseline       822   99.8%     4.96    4.64       0   10.1
+gloved pinch      multiview      822   99.8%     4.96    4.64       0   10.1
+gloved tap        baseline       824   98.2%     4.63    4.40       0    8.5
+gloved tap        multiview      824   99.4%     4.61    4.39       0    8.5
+gloved turn       baseline       887   99.4%     4.96    4.30       4    9.8
+gloved turn       multiview      887   99.7%     4.35    4.28       0    9.6
+
+per labeled hand: before -> after (baseline box kind), count, and for hands found both times the share that got worse by > 5 px and the mean change
+bare    missing -> missing missing      1
+bare    missing -> ok      missing      2
+bare         ok -> ok      correct   2721  worse>5px    0  better>5px    0  mean +0.00
+gloved     >100 -> >100    wrong        1  worse>5px    0  better>5px    0  mean +0.00
+gloved     >100 -> missing wrong        2
+gloved     >100 -> ok      swap        30  worse>5px    0  better>5px   30  mean -131.74
+gloved     >100 -> ok      wrong       27  worse>5px    0  better>5px   27  mean -236.15
+gloved  missing -> missing missing     35
+gloved  missing -> ok      missing     30
+gloved       ok -> >100    correct      2  worse>5px    2  better>5px    0  mean +129.84
+gloved       ok -> missing correct     10
+gloved       ok -> missing swap         2
+gloved       ok -> ok      correct   4340  worse>5px    1  better>5px    0  mean +0.01
+gloved       ok -> ok      swap         3  worse>5px    0  better>5px    1  mean -25.18
+gloved       ok -> ok      wrong        1  worse>5px    0  better>5px    1  mean -15.65
