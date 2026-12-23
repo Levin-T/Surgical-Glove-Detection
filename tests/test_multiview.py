@@ -125,9 +125,10 @@ def test_small_box_behind_hand_is_not_matched():
     behind = view.center + (RIGHT_HAND - view.center) * 4.0
     dets = frame([RIGHT_HAND], [[True, None, True]])
     small = box_of(view, behind)
-    dets[1] = (np.array([small, box_of(view, RIGHT_HAND)]), np.array([0.9, 0.5]), np.array([True, True]))
+    real = np.array(box_of(view, RIGHT_HAND)) + [10, 0, 10, 0]  # a little off: the small box fits the ray better
+    dets[1] = (np.array([small, real]), np.array([0.9, 0.5]), np.array([True, True]))
     chosen, hands = selector().update(dets)
-    assert np.allclose(chosen[1]["right"][0], box_of(view, RIGHT_HAND))
+    assert np.allclose(chosen[1]["right"][0], real)
     _, hands = selector(max_size_ratio=0).update(dets)
     assert any(np.allclose(m.box, small) for h in hands for m in h.members)  # without the size check it is taken
 

@@ -70,7 +70,7 @@ def load_fit(name="fit.json"):
 
 def make_selector(name, fit, params):
     views = load_views(CALIB / name / "calibration.json")
-    return HandSelector(views, (fit["low"], fit["high"]), params, fit["right_direction"])
+    return HandSelector(views, (fit["low"], fit["high"]), params)
 
 
 def inside(box, label):

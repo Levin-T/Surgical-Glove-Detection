@@ -215,7 +215,7 @@ def make_selector(session):
     fit = json.loads((ROOT / "outputs" / "multiview_side" / "fit.json").read_text())
     params = Params(hand_size=fit["hand_size"], **fit.get("params", {}))
     views = load_views(ROOT / "data" / "raw" / session / "calibration.json")
-    return HandSelector(views, (fit["low"], fit["high"]), params, fit["right_direction"])
+    return HandSelector(views, (fit["low"], fit["high"]), params)
 
 
 def run_multiview(mc, sets, views_per_hand):

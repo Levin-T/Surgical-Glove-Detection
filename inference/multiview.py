@@ -38,7 +38,6 @@ class Params:
     track_decay: float = 0.5  # weight of a track's past side votes per frame
     vote_clip: float = 6.0  # cap of the accumulated side vote, so a track can still change its mind
     side_weight: float = 1.0  # side vote vs detection quality when hands compete for the two sides
-    geo_weight: float = 0.0  # weight of the layout prior: the right hand lies along `right_direction`
 
 
 class View:
@@ -194,13 +193,12 @@ class Track:
 class HandSelector:
     """Online multi-view hand selection. Call update() once per synchronized frame set, in time order."""
 
-    def __init__(self, views, workspace, params=None, right_direction=None):
+    def __init__(self, views, workspace, params=None):
         """views: one View per camera. workspace: (low, high) corners of the axis-aligned work volume in the world
-        frame (meters). right_direction: world direction from the subject's left to right hand (for geo_weight)."""
+        frame (meters)."""
         self.views = views
         self.low, self.high = (np.asarray(w, np.float64) for w in workspace)
         self.params = params or Params()
-        self.right_direction = None if right_direction is None else np.asarray(right_direction, np.float64)
         self.reset()
 
     def reset(self):
@@ -329,8 +327,6 @@ class HandSelector:
                 score += hands[r].quality + p.side_weight * hands[r].vote
             if lft is not None:
                 score += hands[lft].quality - p.side_weight * hands[lft].vote
-            if r is not None and lft is not None and self.right_direction is not None:
-                score += p.geo_weight * float(np.dot(hands[r].position - hands[lft].position, self.right_direction))
             if score > best_score:
                 best, best_score = (r, lft), score
         r, lft = best
