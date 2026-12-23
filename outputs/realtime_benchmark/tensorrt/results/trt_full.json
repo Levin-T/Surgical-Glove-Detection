@@ -1,0 +1,68 @@
+{
+  "detector": {
+    "mean": 10.663100059523627,
+    "median": 10.188044980168343,
+    "p95": 12.847242318093777,
+    "n": 135
+  },
+  "wilor_preprocess": {
+    "mean": 22.3881796249119,
+    "median": 12.512284447439015,
+    "p95": 42.1076191938482,
+    "n": 134
+  },
+  "wilor_forward": {
+    "mean": 12.666366136035146,
+    "median": 12.214237940497696,
+    "p95": 14.608413446694613,
+    "n": 134
+  },
+  "postprocess": {
+    "mean": 0.7560701046917421,
+    "median": 0.7463871734216809,
+    "p95": 0.8447453728877008,
+    "n": 134
+  },
+  "total": {
+    "mean": 46.21692523877654,
+    "median": 38.3517830632627,
+    "p95": 69.35616375412792,
+    "n": 135
+  },
+  "fps_mean": 21.63709495674083,
+  "fps_median": 26.074406979995235,
+  "hands_per_frame": 1.8888888888888888,
+  "memory": {
+    "baseline_system_gb": 44.28614,
+    "cuda_init": {
+      "label": "cuda_init",
+      "system_used_gb": 0.6321479999999937,
+      "cuda_used_gb": 69.225979904,
+      "torch_allocated_gb": 0.0,
+      "torch_reserved_gb": 0.0
+    },
+    "after_load": {
+      "label": "after_load",
+      "system_used_gb": 4.998348,
+      "cuda_used_gb": 73.69703424,
+      "torch_allocated_gb": 0.109244928,
+      "torch_reserved_gb": 0.213909504
+    },
+    "engines": {
+      "full": {
+        "device_memory_gb": 0.047113216,
+        "file_gb": 1.28728562
+      }
+    },
+    "steady": {
+      "label": "steady",
+      "system_used_gb": 4.9542,
+      "cuda_used_gb": 73.652097024,
+      "torch_allocated_gb": 0.165216768,
+      "torch_reserved_gb": 0.245366784
+    },
+    "peak_system_used_gb": 5.171547999999994,
+    "median_system_used_gb": 5.0819119999999955,
+    "peak_torch_allocated_gb": 0.17784064
+  }
+}

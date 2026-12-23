@@ -1,0 +1,39 @@
+{
+  "engine": "full_nvfp4.engine",
+  "baseline_cpu_crop": {
+    "latency_median_ms": 44.84083957504481,
+    "latency_p95_ms": 81.30178786814211,
+    "fps_throughput": 18.602560612673862,
+    "fps_median_latency": 22.301098941879047,
+    "stages_median_ms": {
+      "detect": 5.505991983227432,
+      "crop+wilor+post": 39.10939651541412
+    },
+    "vs_labels": {
+      "mean_px": 7.673929214477539,
+      "median_px": 5.093968868255615,
+      "p95_px": 10.536298751831055,
+      "found": "617/629"
+    }
+  },
+  "frame_graph": {
+    "latency_median_ms": 17.928791930899024,
+    "latency_p95_ms": 19.57021130947396,
+    "fps_throughput": 54.90103366740407,
+    "fps_median_latency": 55.776206442363225,
+    "stages_median_ms": {
+      "frame": 17.928791930899024
+    },
+    "vs_labels": {
+      "mean_px": 7.667987823486328,
+      "median_px": 5.059837341308594,
+      "p95_px": 10.511096000671387,
+      "found": "618/629"
+    },
+    "vs_baseline": {
+      "mean_px": 0.5745835900306702,
+      "p95_px": 1.3673181533813477,
+      "max_px": 4.492611885070801
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "engine": "full_fp16.engine",
+  "baseline_cpu_crop": {
+    "latency_median_ms": 37.03968750778586,
+    "latency_p95_ms": 77.19432330923152,
+    "fps_throughput": 21.742518175403042,
+    "fps_median_latency": 26.998067945087197,
+    "stages_median_ms": {
+      "detect": 5.653008003719151,
+      "crop+wilor+post": 30.89668892789632
+    },
+    "vs_labels": {
+      "mean_px": 7.5765700340271,
+      "median_px": 5.216655731201172,
+      "p95_px": 10.125978469848633,
+      "found": "617/629"
+    }
+  },
+  "gpu_crop": {
+    "latency_median_ms": 17.035802942700684,
+    "latency_p95_ms": 19.00241075782105,
+    "fps_throughput": 58.1883164035991,
+    "fps_median_latency": 58.699904158522166,
+    "stages_median_ms": {
+      "detect": 5.060112453065813,
+      "crop+wilor+post": 11.845655040815473
+    },
+    "vs_labels": {
+      "mean_px": 7.578049659729004,
+      "median_px": 5.2128777503967285,
+      "p95_px": 10.165730476379395,
+      "found": "617/629"
+    },
+    "vs_baseline": {
+      "mean_px": 0.21829479932785034,
+      "p95_px": 0.5109533071517944,
+      "max_px": 1.567771315574646
+    }
+  },
+  "gpu_crop_track2": {
+    "latency_median_ms": 15.36896696779877,
+    "latency_p95_ms": 19.10342811606824,
+    "fps_throughput": 67.3590192993399,
+    "fps_median_latency": 65.06618187775477,
+    "stages_median_ms": {
+      "detect": 2.650987938977778,
+      "crop+wilor+post": 11.844914988614619
+    },
+    "vs_labels": {
+      "mean_px": 9.216482162475586,
+      "median_px": 5.141314506530762,
+      "p95_px": 12.414730072021484,
+      "found": "615/629"
+    },
+    "vs_baseline": {
+      "mean_px": 3.196697950363159,
+      "p95_px": 4.459990501403809,
+      "max_px": 295.3243713378906
+    }
+  },
+  "gpu_crop_track3": {
+    "latency_median_ms": 12.687481474131346,
+    "latency_p95_ms": 18.60256545478478,
+    "fps_throughput": 71.02031017200534,
+    "fps_median_latency": 78.81784907736903,
+    "stages_median_ms": {
+      "detect": 0.10236445814371109,
+      "crop+wilor+post": 11.904101469554007
+    },
+    "vs_labels": {
+      "mean_px": 9.583968162536621,
+      "median_px": 5.137853622436523,
+      "p95_px": 13.587112426757812,
+      "found": "619/629"
+    },
+    "vs_baseline": {
+      "mean_px": 4.795619487762451,
+      "p95_px": 6.583566665649414,
+      "max_px": 293.27642822265625
+    }
+  },
+  "gpu_crop_track5": {
+    "latency_median_ms": 12.139114551246166,
+    "latency_p95_ms": 18.3547071297653,
+    "fps_throughput": 75.03671901905781,
+    "fps_median_latency": 82.37833128424865,
+    "stages_median_ms": {
+      "detect": 0.09694858454167843,
+      "crop+wilor+post": 11.890172027051449
+    },
+    "vs_labels": {
+      "mean_px": 9.239689826965332,
+      "median_px": 5.06757926940918,
+      "p95_px": 13.025520324707031,
+      "found": "611/629"
+    },
+    "vs_baseline": {
+      "mean_px": 7.881941318511963,
+      "p95_px": 10.520756721496582,
+      "max_px": 315.7257385253906
+    }
+  },
+  "gpu_crop_pipelined": {
+    "latency_median_ms": 15.124307945370674,
+    "latency_p95_ms": 17.80483942711726,
+    "fps_throughput": 65.07658430724264,
+    "fps_median_latency": 66.11872778655535,
+    "stages_median_ms": {
+      "detect": 1.322753494605422,
+      "crop+wilor+post": 13.739796471782029
+    },
+    "vs_labels": {
+      "mean_px": 7.578049659729004,
+      "median_px": 5.2128777503967285,
+      "p95_px": 10.165730476379395,
+      "found": "617/629"
+    },
+    "vs_baseline": {
+      "mean_px": 0.21829479932785034,
+      "p95_px": 0.5109533071517944,
+      "max_px": 1.567771315574646
+    }
+  },
+  "graph": {
+    "latency_median_ms": 16.85797597747296,
+    "latency_p95_ms": 18.78515820717439,
+    "fps_throughput": 58.96166845263172,
+    "fps_median_latency": 59.31910220635524,
+    "stages_median_ms": {
+      "detect": 4.939644015394151,
+      "crop+wilor+post": 11.820730054751039
+    },
+    "vs_labels": {
+      "mean_px": 7.5783562660217285,
+      "median_px": 5.212392807006836,
+      "p95_px": 10.165730476379395,
+      "found": "617/629"
+    },
+    "vs_baseline": {
+      "mean_px": 0.21816079318523407,
+      "p95_px": 0.5156416296958923,
+      "max_px": 1.0354849100112915
+    }
+  },
+  "graph_pipelined": {
+    "latency_median_ms": 16.078630462288857,
+    "latency_p95_ms": 18.79714811220765,
+    "fps_throughput": 60.886923865887674,
+    "fps_median_latency": 62.19435183521508,
+    "stages_median_ms": {
+      "detect": 3.7282374687492847,
+      "crop+wilor+post": 12.103557935915887
+    },
+    "vs_labels": {
+      "mean_px": 7.5783562660217285,
+      "median_px": 5.212392807006836,
+      "p95_px": 10.165730476379395,
+      "found": "617/629"
+    },
+    "vs_baseline": {
+      "mean_px": 0.21816079318523407,
+      "p95_px": 0.5156416296958923,
+      "max_px": 1.0354849100112915
+    }
+  },
+  "graph_track3": {
+    "latency_median_ms": 12.805282371118665,
+    "latency_p95_ms": 18.944431049749255,
+    "fps_throughput": 71.45546786600949,
+    "fps_median_latency": 78.09277226525074,
+    "stages_median_ms": {
+      "detect": 0.09643449448049068,
+      "crop+wilor+post": 11.812090058811009
+    },
+    "vs_labels": {
+      "mean_px": 9.587203025817871,
+      "median_px": 5.142204761505127,
+      "p95_px": 13.587112426757812,
+      "found": "619/629"
+    },
+    "vs_baseline": {
+      "mean_px": 4.796252250671387,
+      "p95_px": 6.677221775054932,
+      "max_px": 293.4363098144531
+    }
+  },
+  "frame_graph": {
+    "latency_median_ms": 13.159530470147729,
+    "latency_p95_ms": 15.7692163833417,
+    "fps_throughput": 73.06480642672656,
+    "fps_median_latency": 75.9905531788152,
+    "stages_median_ms": {
+      "frame": 13.159530470147729
+    },
+    "vs_labels": {
+      "mean_px": 7.5534749031066895,
+      "median_px": 5.140049934387207,
+      "p95_px": 9.772833824157715,
+      "found": "618/629"
+    },
+    "vs_baseline": {
+      "mean_px": 0.5558879375457764,
+      "p95_px": 1.3487638235092163,
+      "max_px": 4.747243881225586
+    }
+  },
+  "memory": {
+    "system_peak_gb": 2.498028000000005,
+    "system_end_gb": 2.301572,
+    "note": "system-wide used memory minus the value at process start (before CUDA init)"
+  }
+}

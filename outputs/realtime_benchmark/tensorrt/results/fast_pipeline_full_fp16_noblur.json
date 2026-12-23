@@ -1,0 +1,65 @@
+{
+  "engine": "full_fp16.engine",
+  "baseline_cpu_crop": {
+    "latency_median_ms": 36.59499145578593,
+    "latency_p95_ms": 78.32456793403249,
+    "fps_throughput": 21.905108447919027,
+    "fps_median_latency": 27.326143830589494,
+    "stages_median_ms": {
+      "detect": 5.4231565445661545,
+      "crop+wilor+post": 30.762915033847094
+    },
+    "vs_labels": {
+      "mean_px": 7.5765700340271,
+      "median_px": 5.216655731201172,
+      "p95_px": 10.125978469848633,
+      "found": "617/629"
+    }
+  },
+  "graph_pipelined": {
+    "latency_median_ms": 13.931095600128174,
+    "latency_p95_ms": 16.590955422725525,
+    "fps_throughput": 70.19657254320464,
+    "fps_median_latency": 71.78186330088779,
+    "stages_median_ms": {
+      "detect": 3.7821229780092835,
+      "crop+wilor+post": 9.809507057070732
+    },
+    "vs_labels": {
+      "mean_px": 7.577972412109375,
+      "median_px": 5.212392807006836,
+      "p95_px": 10.165730476379395,
+      "found": "617/629"
+    },
+    "vs_baseline": {
+      "mean_px": 0.22042199969291687,
+      "p95_px": 0.5357522964477539,
+      "max_px": 1.147508978843689
+    }
+  },
+  "frame_graph": {
+    "latency_median_ms": 10.827391524799168,
+    "latency_p95_ms": 13.066054740920663,
+    "fps_throughput": 88.8824801142265,
+    "fps_median_latency": 92.35834851908604,
+    "stages_median_ms": {
+      "frame": 10.827391524799168
+    },
+    "vs_labels": {
+      "mean_px": 7.553419589996338,
+      "median_px": 5.140049934387207,
+      "p95_px": 9.772833824157715,
+      "found": "618/629"
+    },
+    "vs_baseline": {
+      "mean_px": 0.5547841787338257,
+      "p95_px": 1.3050827980041504,
+      "max_px": 4.747243881225586
+    }
+  },
+  "memory": {
+    "system_peak_gb": 2.375076,
+    "system_end_gb": 2.240456000000002,
+    "note": "system-wide used memory minus the value at process start (before CUDA init)"
+  }
+}
