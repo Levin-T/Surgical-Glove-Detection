@@ -29,11 +29,13 @@ class Params:
     merge_iou: float = 0.5  # boxes of one camera that overlap this much are one candidate
     max_ray_dist: float = 0.06  # m, rays of the same hand pass at most this far from the triangulated point
     hand_size: float = 0.2  # m, physical size of a detector box (median on subjA/subjB), for single-view depth
+    view_bonus: float = 0.02  # m, a third camera may add this much mean ray distance and still be preferred
+    max_size_ratio: float = 2.0  # a box may be at most this factor too small for its depth (0: no check)
     single_view: bool = True  # accept hands seen by one camera only (depth from box size)
-    attach_dist: float = 0.15  # m, a single-view candidate this close to a 3D hand belongs to it
+    attach_dist: float = 0.1  # m, a single-view candidate this close to a 3D hand belongs to it
     track_gate: float = 0.15  # m, a hand this close to a track's last position continues it
     track_max_age: int = 8  # frames a track survives without a hand
-    track_decay: float = 0.9  # weight of a track's past side votes per frame
+    track_decay: float = 0.5  # weight of a track's past side votes per frame
     vote_clip: float = 6.0  # cap of the accumulated side vote, so a track can still change its mind
     side_weight: float = 1.0  # side vote vs detection quality when hands compete for the two sides
     geo_weight: float = 0.0  # weight of the layout prior: the right hand lies along `right_direction`
@@ -148,6 +150,19 @@ def triangulate(origins, dirs):
     return X, np.array(dist)
 
 
+def pick_groups(groups, view_bonus=0.02):
+    """Greedy choice of disjoint groups (no candidate twice), lowest mean ray distance first, where every camera
+    beyond two counts as view_bonus meters less. Strictly "largest group first" would join a box of the left hand
+    to a 3-camera group of the right hand when both hands are close, and leave the left hand unconfirmed.
+    groups: (-size, mean ray distance, members, point)."""
+    chosen, used = [], set()
+    for g in sorted(groups, key=lambda g: g[1] - view_bonus * (-g[0] - 2)):
+        if not any(id(m) in used for m in g[2]):
+            chosen.append(g)
+            used.update(id(m) for m in g[2])
+    return chosen
+
+
 @dataclass
 class Hand:
     """A 3D hand in one frame set: its candidates (at most one per camera), position and side vote."""
@@ -200,6 +215,16 @@ class HandSelector:
         side = np.sqrt((cand.box[2] - cand.box[0]) * (cand.box[3] - cand.box[1]))
         return self.views[cand.camera].focal * self.params.hand_size / max(side, 1.0)
 
+    def size_ok(self, cand, X):
+        """The point lies in front of the camera, and the candidate's box is not much too small for its depth: a
+        small box on the ray behind a hand is a hand further away (a person in the background). Too large boxes
+        are fine (a hand with an instrument or the forearm in the box)."""
+        depth = self.views[cand.camera].depth(X)[0]
+        if depth <= 0:
+            return False
+        r = self.params.max_size_ratio
+        return r <= 0 or self.size_depth(cand) / depth <= r
+
     def _rays(self, candidates):
         for c in candidates:
             center = np.array([[(c.box[0] + c.box[2]) / 2, (c.box[1] + c.box[3]) / 2]])
@@ -220,14 +245,11 @@ class HandSelector:
                     X, dist = triangulate([m.origin for m in members], [m.dir for m in members])
                     if dist.max() > p.max_ray_dist or not self.in_workspace(X):
                         continue
-                    if any(self.views[m.camera].depth(X)[0] <= 0 for m in members):
+                    if not all(self.size_ok(m, X) for m in members):
                         continue
                     groups.append((-size, float(dist.mean()), members, X))
-        groups.sort(key=lambda g: (g[0], g[1]))
         used, hands = set(), []
-        for neg_size, _, members, X in groups:
-            if any(id(m) in used for m in members):
-                continue
+        for neg_size, _, members, X in pick_groups(groups, p.view_bonus):
             used.update(id(m) for m in members)
             hands.append(Hand(list(members), X, -neg_size))
         # candidates no other camera confirmed
@@ -237,6 +259,8 @@ class HandSelector:
             X = self._single_view_position(c, hands)
             if X is None:
                 continue
+            if not self.size_ok(c, X):
+                X = self._size_position(c)  # e.g. a small box far behind a hand on the same ray
             owner = self._nearest_hand(c, X, hands)
             if owner is not None:
                 if all(m.camera != c.camera for m in owner.members):
@@ -262,6 +286,9 @@ class HandSelector:
                 best, best_d = X, d
         if best is not None:
             return best
+        return self._size_position(c)
+
+    def _size_position(self, c):
         return c.origin + c.dir * self.size_depth(c) / max(float(np.dot(c.dir, self.views[c.camera].R[2])), 1e-6)
 
     def _nearest_hand(self, c, X, hands):

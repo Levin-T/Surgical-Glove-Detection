@@ -1,6 +1,6 @@
 import numpy as np
 
-from inference.multiview import HandSelector, Params, View, best_per_class, merge_classes, triangulate
+from inference.multiview import HandSelector, Params, View, best_per_class, merge_classes, pick_groups, triangulate
 
 K = np.array([[640.0, 0, 640], [0, 640, 360], [0, 0, 1]])
 WORKSPACE = ([-0.5, -0.4, 0.3], [0.5, 0.4, 1.0])
@@ -117,3 +117,27 @@ def test_single_view_hand_uses_box_size():
     assert not hands
     _, hands = selector(single_view=False).update(frame([RIGHT_HAND], [[None, None, True]]))
     assert not hands
+
+
+def test_small_box_behind_hand_is_not_matched():
+    # camera 1 sees a far-away hand (small box) right behind the subject's hand on the same ray, and the real hand
+    view = VIEWS[1]
+    behind = view.center + (RIGHT_HAND - view.center) * 4.0
+    dets = frame([RIGHT_HAND], [[True, None, True]])
+    small = box_of(view, behind)
+    dets[1] = (np.array([small, box_of(view, RIGHT_HAND)]), np.array([0.9, 0.5]), np.array([True, True]))
+    chosen, hands = selector().update(dets)
+    assert np.allclose(chosen[1]["right"][0], box_of(view, RIGHT_HAND))
+    _, hands = selector(max_size_ratio=0).update(dets)
+    assert any(np.allclose(m.box, small) for h in hands for m in h.members)  # without the size check it is taken
+
+
+def test_pick_groups_prefers_confirming_more_boxes():
+    a0, a1, a2, b2 = object(), object(), object(), object()  # a: right hand in cams 0, 2; b: left hand in cams 1, 2
+    triple = (-3, 0.04, [a0, a1, a2], None)  # the left hand's cam-1 box joined to the right hand
+    pair_a = (-2, 0.01, [a0, a2], None)
+    pair_b = (-2, 0.02, [a1, b2], None)
+    chosen = pick_groups([triple, pair_a, pair_b], view_bonus=0.01)
+    assert {id(m) for g in chosen for m in g[2]} == {id(a0), id(a1), id(a2), id(b2)}
+    assert triple not in chosen
+    assert pick_groups([triple, pair_a, pair_b], view_bonus=1.0) == [triple]  # "largest group first"
